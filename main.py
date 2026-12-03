@@ -5,6 +5,21 @@ import yfinance as yf
 import pandas as pd
 from datetime import datetime
 import pytz
+import os
+from threading import Thread
+from flask import Flask
+
+app = Flask(_name_)
+
+@app.route('/')
+def home():
+    return "Bot GBPUSD en ligne"
+
+def run_web():
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
+
+Thread(target=run_web, daemon=True).start()
 TELEGRAM_TOKEN = os.getenv("TELEGRAM_TOKEN")
 TELEGRAM_CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 PAIR = "GBPUSD=X"
